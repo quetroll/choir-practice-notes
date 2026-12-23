@@ -1,0 +1,197 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>연습노트</title><style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--fg:#1d2421;--mut:#66706b;--card:#fff;--line:#dde2de;--acc:#1f6b57;--on:#fff;--soft:#e3efea;--part:#8a4b08;--partbg:#fbeedb}
+@media(prefers-color-scheme:dark){:root{--bg:#131715;--fg:#e7ebe8;--mut:#9aa59f;--card:#1c2220;--line:#303835;--acc:#7fd0b6;--on:#10231d;--soft:#23352f;--part:#f2c288;--partbg:#3a2a16}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@supports (-webkit-touch-callout:none){html{font:-apple-system-body}}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,.in{max-width:720px;margin:0 auto;padding:0 16px}main{padding-bottom:150px}
+a{color:var(--acc)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{padding:14px 0 10px}header a{font-size:.9rem;text-decoration:none}h1{font-size:1.45rem;line-height:1.3;margin:2px 0 0}
+.menu{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row+.row,.days+*{margin-top:10px}
+.row.days{flex-wrap:nowrap;overflow-x:auto;margin:0 -4px;padding:4px;scrollbar-width:thin}.days>*{flex:1 0 auto;text-align:center;white-space:nowrap;padding:9px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;color:inherit;text-decoration:none}
+.days [aria-current]{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.groups{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line)}
+.groups button{border:0;background:none;padding:9px 14px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
+.groups button[aria-selected=true]{color:var(--fg);border-color:var(--acc)}
+.songs{margin-top:10px}.songs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:.95rem}
+.songs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+h2{font-size:1.3rem;margin:22px 0 2px}.sub{color:var(--mut);font-size:.9rem;margin:0}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.bd{display:inline-block;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:6px;background:var(--soft);color:var(--acc)}.bd.p{background:var(--partbg);color:var(--part)}
+.tw{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 8px;border-top:1px solid var(--line)}.tr{display:flex;align-items:center;gap:12px;flex:1 1 11rem;min-width:0;text-align:left;border:0;background:none;padding:11px 4px;min-height:48px}
+.dl{flex:none;min-width:5.6em;min-height:36px;margin:6px 0;border:1px solid var(--line);border-radius:99px;background:none;color:var(--acc);padding:4px 10px;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}.dl:disabled{opacity:.7}.dm{margin:0 4px 10px;color:var(--mut);font-size:.88rem}
+.bd+.tw{border-top:0;margin-top:6px}.tr:hover,.nt:hover{background:rgba(127,127,127,.09)}
+.tr i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.tr i:before{content:"";border-left:10px solid var(--acc);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.tr.on i{background:var(--acc)}.tr.on i:before{border-left-color:var(--on)}.tr.on b{color:var(--acc)}
+.tr b{flex:1;font-weight:600}.tr small,.nt span:first-child{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.9rem}
+.nts{list-style:none;margin:0 0 4px;padding:0 0 0 44px}
+.nt{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:7px 6px}
+.nt span:first-child{min-width:3em;color:var(--acc);font-weight:600}
+details{margin:0 6px 4px min(3.9em,18vw);color:var(--mut);font-size:.85rem}summary{cursor:pointer}
+.sc{color:inherit}.sc summary{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:600;list-style:none}.sc summary::-webkit-details-marker{display:none}.sc summary:after{content:" ▾"}.sc[open] summary:after{content:" ▴"}.sc[open]{margin-left:6px}.sc p{margin:4px 0;color:var(--mut)}
+.sh{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:8px 0}.sh div{position:relative;min-width:560px}.sh img{display:block;width:100%;height:auto}.sh i{position:absolute;top:0;bottom:0;background:rgba(255,196,0,.22);border:solid #d98a00;border-width:0 2px}
+.login{max-width:340px;margin:14vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px}.login h1{margin:0 0 14px}.login label{display:block;font-weight:600;font-size:.92rem;margin-bottom:12px}.login input{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:max(16px,1rem);padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit}.login button{width:100%;border:0;border-radius:9px;padding:11px;background:var(--acc);color:var(--on);font-weight:600}.login button:disabled{opacity:.6}.login p{margin:10px 0 0;color:var(--part);font-size:.92rem}.login p:empty{display:none}.login small{display:block;margin-top:14px;color:var(--mut)}
+.me{display:flex;gap:10px;align-items:center;margin:4px 0 0;color:var(--mut);font-size:.88rem}.me button{border:0;background:none;padding:4px 0;text-decoration:underline;color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:9}
+.bar p{margin:0 0 4px;font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar audio{width:100%;height:40px;display:block}
+footer{color:var(--mut);font-size:.82rem;margin-top:26px}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}.pg h2{margin:0 0 8px;font-size:1.2rem}.pg h2 a{text-decoration:none}
+.pg h3{font-size:.95rem;margin:10px 0 2px;color:var(--mut)}.pg dl{display:grid;grid-template-columns:4.2em 1fr;gap:5px 8px;margin:0}.pg dt{font-weight:700}.pg dd{margin:0}.pg dd a{margin-right:12px;display:inline-block}
+@media(max-width:420px){.nts{padding-left:6px}.groups button{padding:9px 11px}}
+.ask{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);padding:20px 18px 16px;width:min(23rem,calc(100vw - 32px));max-height:85vh;overflow-y:auto;box-shadow:0 10px 40px #0005}.ask::backdrop{background:#0008}.ask b{display:block;font-size:1.1rem}.ask p{margin:.5rem 0 1rem}.ask div{display:flex;flex-wrap:wrap;gap:8px}.ask button{flex:1 1 7rem;min-height:46px;border:1px solid var(--line);border-radius:10px;background:none;font-weight:600}.ask .ok{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.wt{padding:26vh 0 0;text-align:center;color:var(--mut)}.ld{display:block;width:2.6rem;height:2.6rem;margin:0 auto .8rem;border:4px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.ld{animation-duration:4s}}
+</style></head><body data-api="https://script.google.com/macros/s/AKfycbzTnQ-52yJm9EWgedqH9DTdZ4wddKRhi4Ls0asQ925HFHI-3H8YbFyF8EC1wuYPCIzG/exec" data-pay="page.bin" data-h="c899800d6a01" data-v="ec7788416fbc"><main><p class="wt" role="status"><i class="ld"></i>불러오는 중입니다</p></main><div class="bar" hidden><div class="in"><p></p><audio controls preload="metadata"></audio></div></div><script>
+var A=document.querySelector('audio'),B=document.querySelector('.bar'),P=B.querySelector('p'),cur=null;
+function q(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function show(d,g,s,push){
+  var D=q('[data-day]').find(function(e){return e.dataset.day==d})||q('[data-day]')[0];d=D.dataset.day;
+  var G=q('[data-group]',D).find(function(e){return e.dataset.group==g})||q('[data-group]',D)[0];g=G.dataset.group;
+  var S=q('[data-song]',G).find(function(e){return e.dataset.song==s})||q('[data-song]',G)[0];s=S.dataset.song;
+  q('[data-day]').forEach(function(e){e.hidden=e!=D});q('[data-group]',D).forEach(function(e){e.hidden=e!=G});q('[data-song]',G).forEach(function(e){e.hidden=e!=S});
+  q('[role=tab]').forEach(function(b){var v=b.dataset.go.split('/');b.setAttribute('aria-selected',v[0]==d&&(v.length<2||v[1]==g)&&(v.length<3||v[2]==s))});
+  if(push)history.replaceState(null,'','#'+[d,g,s].map(encodeURIComponent).join('/'));
+}
+function fromHash(){
+  var D=document.querySelector('[data-day]');if(!D)return;var h=location.hash.slice(1).split('/').map(decodeURIComponent);
+  var a=h[0]&&h[0]!=D.dataset.day&&q('.days a').find(function(e){return e.dataset.d==h[0]});
+  if(a){location.replace(a.href+location.hash);return}   // 예전에 저장한 주소(토·일이 한 페이지였을 때)는 그 날짜 페이지로 보낸다
+  show(h[0],h[1],h[2]);var c=document.querySelector('.days [aria-current]'),r=c.parentNode;r.scrollLeft=c.offsetLeft-r.offsetLeft-(r.clientWidth-c.offsetWidth)/2}
+function play(tr,t){
+  if(cur!=tr){if(cur)cur.classList.remove('on');cur=tr;tr.classList.add('on');A.src=tr.dataset.src;P.textContent=tr.dataset.title;B.hidden=false}
+  if(t!=null){if(A.readyState>0)A.currentTime=t;else A.addEventListener('loadedmetadata',function(){A.currentTime=t},{once:true})}
+  var p=A.play();if(p)p.catch(function(){});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){var v=b.dataset.go.split('/');show(v[0],v[1],v[2],true);window.scrollTo(0,0)}
+  else if(b.classList.contains('tr')){if(cur==b&&!A.paused)A.pause();else play(b)}
+  else if(b.classList.contains('nt'))play(document.getElementById(b.dataset.tr),+b.dataset.t);
+});
+function center(d){q('.sh',d).forEach(function(s){var i=s.querySelector('i');s.scrollLeft=Math.max(0,i.offsetLeft-60)})}
+function openScore(d){center(d)}
+document.addEventListener('toggle',function(e){if(e.target.open&&e.target.classList.contains('sc'))openScore(e.target)},true);
+addEventListener('hashchange',fromHash);
+</script><script>// 웹판 전용: 로그인 → 잠긴 내용 풀기 → 녹음 재생 → 재생 기록. page.py 가 공통 JS 뒤에 붙인다.
+var API=document.body.dataset.api,PAY=document.body.dataset.pay,C=window.crypto&&crypto.subtle,K=null,ME=null;
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function b64(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)})}
+function dec(b){return C.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},K,b.subarray(12))}
+function get(u,prog,opt){return fetch(u,opt).then(function(r){
+  if(!r.ok)throw Error('net');var n=+r.headers.get('content-length');
+  if(!prog||!r.body||!n)return r.arrayBuffer().then(function(b){return new Uint8Array(b)});
+  var rd=r.body.getReader(),a=[],m=0;return (function go(){return rd.read().then(function(x){if(x.done){var o=new Uint8Array(m),p=0;a.forEach(function(c){o.set(c,p);p+=c.length});return o}a.push(x.value);m+=x.value.length;prog(Math.min(99,Math.round(m/n*100)));return go()})})()})}
+function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+// 내용(page.bin)은 기기에 저장된 것을 먼저 쓰고, 껍데기에 적힌 지문과 다를 때만 새로 받는다
+function pay(){
+  return get(PAY,null,{cache:'force-cache'}).then(function(b){return C.digest('SHA-256',b).then(function(d){
+    var h=Array.from(new Uint8Array(d).subarray(0,6),function(x){return('0'+x.toString(16)).slice(-2)}).join('');
+    return h==document.body.dataset.h?b:get(PAY,null,{cache:'reload'})})})}
+// 연습노트를 미리 받아 둔다: 첫 화면의 최신 날짜는 바로, 나머지 날짜(첫 화면·연습노트 위쪽 날짜 줄)는 손가락이 닿는 순간
+var pre={};
+function ahead(a){var u=a&&a.getAttribute('href');if(!u||!/^(\.\.\/)?\d{4}\//.test(u))return;u=u.split('#')[0];if(pre[u])return;pre[u]=1;[u,u+'page.bin'].forEach(function(x){fetch(x).then(function(r){return r.arrayBuffer()}).catch(function(){})})}
+document.addEventListener('pointerdown',function(e){ahead(e.target.closest('.pg a,.days a'))});
+function enter(me){
+  ME=me;return C.importKey('raw',b64(me.key),'AES-GCM',false,['decrypt']).then(function(k){K=k;return pay()}).then(function(b){return dec(b).catch(function(){throw Error('key')})}).then(function(p){
+    document.querySelector('main').innerHTML=new TextDecoder().decode(p);document.title='연습노트';
+    var w=document.createElement('p');w.className='me';w.innerHTML='<span></span><button type="button">로그아웃</button>';w.firstChild.textContent=me.name+' 님';
+    w.lastChild.onclick=function(){flush();store('me',null);location.reload()};document.querySelector('header').appendChild(w);
+    fromHash();send();ahead(document.querySelector('.pg a'));
+  })}
+function loginForm(msg){
+  document.querySelector('main').innerHTML='<form class="login"><h1>연습노트</h1><label>이름<input name="n" autocomplete="name" required></label><label>비밀번호<input name="p" type="password" autocomplete="current-password" required></label><button>들어가기</button><p role="alert"></p></form>';
+  var f=document.querySelector('.login'),m=f.querySelector('p'),b=f.querySelector('button');m.textContent=msg||'';
+  if(!C){m.textContent='이 브라우저에서는 열 수 없습니다. 크롬이나 사파리로 열어 주세요.';b.disabled=true;return}
+  fetch(API,{mode:'no-cors'}).catch(function(){});fetch(PAY).catch(function(){});   // 이름을 적는 동안 구글 시트를 깨우고 내용을 받아 둔다
+  f.onsubmit=function(e){e.preventDefault();b.disabled=true;b.textContent='확인하는 중…';m.textContent='';
+    api({a:'login',name:f.n.value,pw:f.p.value}).then(function(r){
+      if(!r.ok)throw Error(r.err);var me={key:r.key,name:r.name,tok:r.tok};return enter(me).then(function(){store('me',me)})
+    }).catch(function(x){b.disabled=false;b.textContent='들어가기';if(!f.isConnected)return;
+      m.textContent={no:'이름이나 비밀번호가 맞지 않습니다. 이름은 명단에 적힌 그대로 넣어 주세요.',wait:'여러 번 틀려서 잠시 막혔습니다. 10분 뒤에 다시 해 주세요.'}[x.message]||'연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'})};
+}
+// ── 녹음: 받아서 푼 다음 튼다. 최근 3개는 다시 받지 않는다
+var got=[],want=null,loading=null,live=false,SIL='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';
+function audioUrl(tr,prog){
+  var u=tr.dataset.src,h=got.find(function(x){return x.u==u});if(h)return Promise.resolve(h.b);
+  return get(u,prog).then(dec).then(function(p){h={u:u,b:URL.createObjectURL(new Blob([p],{type:'audio/mp4'}))};got.push(h);if(got.length>3)URL.revokeObjectURL(got.shift().b);return h.b})}
+function start(){var t=want;want=null;if(t!=null){if(A.readyState>0)A.currentTime=t;else A.addEventListener('loadedmetadata',function(){A.currentTime=t},{once:true})}var p=A.play();if(p)p.catch(function(){})}
+play=function(tr,t){
+  want=t;if(loading==tr)return;
+  if(cur==tr&&live)return start();
+  stopSeg();flush();if(cur)cur.classList.remove('on');cur=loading=tr;live=false;tr.classList.add('on');B.hidden=false;
+  A.src=SIL;var p=A.play();if(p)p.catch(function(){});   // 누른 순간 재생을 허락받아 둔다(아이폰)
+  var name=tr.dataset.title;P.textContent='불러오는 중… '+name;
+  audioUrl(tr,function(n){if(loading==tr)P.textContent='불러오는 중 '+n+'% · '+name}).then(function(u){
+    if(cur!=tr)return;loading=null;P.textContent=name;A.src=u;live=true;fresh=1;start();
+  }).catch(function(){if(cur!=tr)return;loading=cur=null;tr.classList.remove('on');P.textContent='불러오지 못했습니다. 다시 눌러 주세요.'})};
+// ── 다운로드: 받아서 푼 다음 기기에 저장한다. 재생용 보관함(got)은 건드리지 않는다(듣던 녹음이 밀려나지 않게)
+var DM=document.createElement('p');DM.className='dm';DM.setAttribute('role','status');
+function note(w,m){DM.textContent=m;w.parentNode.insertBefore(DM,w.nextSibling)}
+// 먼저 안내 팝업을 띄우고, 확인하면 받는다(사용자 요청)
+var DQ=document.createElement('dialog'),dq=null;DQ.className='ask';DQ.setAttribute('aria-labelledby','dqt');
+DQ.innerHTML='<b id="dqt">다운로드 안내</b><p>다운로드한 파일로 듣는 것은 연습 현황에 집계되지 않습니다. 집계되게 하려면 이 페이지에서 들어 주세요.</p><div><button type="button">취소</button><button type="button" class="ok">다운로드</button></div>';
+document.body.appendChild(DQ);
+DQ.addEventListener('click',function(e){var ok=e.target.closest('.ok');if(e.target!=DQ&&!e.target.closest('button'))return;DQ.close();if(ok&&dq)save(dq);dq=null});
+document.addEventListener('click',function(e){var b=e.target.closest('.dl');if(!b||b.disabled)return;dq=b;DQ.showModal()});
+function save(b){
+  var w=b.parentNode,u=w.querySelector('.tr').dataset.src,h=got.find(function(x){return x.u==u});
+  b.disabled=true;b.textContent='받는 중';if(DM.parentNode)DM.remove();
+  (h?fetch(h.b).then(function(r){return r.arrayBuffer()}):get(u,function(n){b.textContent=n+'%'}).then(dec)).then(function(p){
+    var l=document.createElement('a'),o=URL.createObjectURL(new Blob([p],{type:'audio/mp4'}));
+    l.href=o;l.download=b.dataset.f;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(o)},300000);
+    var k=w.querySelector('.tr').dataset.k;if(k&&ME){queue([{k:k,d:1}]);send()}   // 누가 무엇을 받았는지. 들은 시간과는 따로 적힌다
+    note(w,"다운로드한 파일은 휴대폰의 '다운로드' 폴더(아이폰은 '파일' 앱)에 있습니다. 저장이 안 되면 이 페이지를 사파리나 크롬에서 열어 주세요.");
+  }).catch(function(){note(w,'다운로드하지 못했습니다. 다시 눌러 주세요.')}).then(function(){b.disabled=false;b.textContent='다운로드'})}
+// ── 재생 기록: 실제로 흘러간 구간만 센다. 건너뛴 곳은 빼고, 화면이 꺼져 있어도 이어진 재생은 센다
+var a0=null,a1=null,segs=[],sec=0,fresh=0,sentAt=Date.now();
+function tick(){if(!live||a0==null)return;var c=A.currentTime;if(c>a1){sec+=(c-a1)/(A.playbackRate||1);a1=c}}
+function stopSeg(){if(a0!=null&&a1-a0>=1)segs.push([Math.round(a0*10)/10,Math.round(a1*10)/10]);a0=a1=null}
+function startSeg(){if(live&&!A.paused&&!A.seeking&&a0==null)a0=a1=A.currentTime}
+A.addEventListener('playing',startSeg);A.addEventListener('seeked',startSeg);
+A.addEventListener('seeking',stopSeg);
+A.addEventListener('timeupdate',function(){if(A.seeking)return;if(a0==null)startSeg();else if(!A.paused)tick();if(Date.now()-sentAt>90000)flush()});
+A.addEventListener('pause',function(){if(!A.seeking)tick();stopSeg();flush()});
+A.addEventListener('ended',function(){tick();stopSeg();flush()});
+function queue(rows){var L=store('lg')||[];L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),u:ME.name,rows:rows});store('lg',L.slice(-300))}
+function flush(beacon){   // 지금까지 들은 것을 묶어 보낼 줄에 세운다
+  sentAt=Date.now();
+  if(a0!=null){tick();var c=a1;stopSeg();a0=a1=c}
+  if(cur&&cur.dataset.k&&segs.length){
+    queue([{k:cur.dataset.k,g:segs,s:Math.round(sec*10)/10,n:fresh}]);fresh=0;segs=[];sec=0}
+  send(beacon)}
+var busy=false;
+function send(beacon){   // 받았다는 답이 올 때까지 기기에 남겨 두고 다시 보낸다(같은 id 는 서버가 한 번만 더한다)
+  if(!ME)return;var L=store('lg')||[],x=L[0];if(!x)return;
+  if(x.u!=ME.name){store('lg',L.filter(function(y){return y.u==ME.name}));return send(beacon)}
+  var o=function(x){return {a:'log',name:ME.name,tok:ME.tok,id:x.id,rows:x.rows}};
+  if(beacon){if(navigator.sendBeacon)L.slice(-5).forEach(function(x){navigator.sendBeacon(API,new Blob([JSON.stringify(o(x))],{type:'text/plain;charset=utf-8'}))});return}
+  if(busy)return;busy=true;
+  api(o(x)).then(function(r){busy=false;
+    if(r.ok||r.err=='bad'){store('lg',(store('lg')||[]).filter(function(y){return y.id!=x.id}));send()}
+    else if(r.err=='auth'){store('me',null);A.pause();loginForm('다시 로그인해 주세요.')}
+  }).catch(function(){busy=false})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden')flush(true);else send()});
+addEventListener('pagehide',function(){flush(true)});
+// ── 악보: 펼칠 때 푼다
+openScore=function(d){
+  q('.sh',d).forEach(function(s){var i=s.querySelector('img');if(i.src)return;
+    get(i.dataset.e).then(dec).then(function(p){i.src=URL.createObjectURL(new Blob([p],{type:'image/png'}))}).catch(function(){i.alt='악보를 불러오지 못했습니다. 새로고침해 주세요.'})});
+  center(d)};
+// ── 새 판 확인: 브라우저에 저장된 예전 화면이면 스스로 새로 연다. 듣거나 받거나 로그인 칸을 쓰는 중이면 다음에 한다
+var verAt=0;
+function checkVer(){
+  if(Date.now()-verAt<30000)return;verAt=Date.now();
+  fetch(location.pathname,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var m=t.match(/data-v="(\w+)"/),f=document.querySelector('.login');if(!m||m[1]==document.body.dataset.v)return;
+    if(loading||(cur&&!A.paused)||document.querySelector('.dl:disabled')||DQ.open||(f&&(f.n.value||f.p.value))){verAt=0;return}
+    try{if(sessionStorage.getItem('ver')==m[1])return;sessionStorage.setItem('ver',m[1])}catch(e){return}   // 같은 판으로는 한 번만(되풀이 막기)
+    flush();location.reload()
+  }).catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')checkVer()});
+addEventListener('pageshow',function(e){if(e.persisted)checkVer()});
+checkVer();
+var saved=store('me');
+if(saved&&C)enter(saved).catch(function(x){if(x.message=='key'){store('me',null);loginForm('다시 로그인해 주세요.')}else document.querySelector('main').innerHTML='<p>불러오지 못했습니다. 새로고침해 주세요.</p>'});else loginForm();
+</script></body></html>
